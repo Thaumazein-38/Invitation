@@ -1,0 +1,349 @@
+/* CSS variables for Baroque Theme */
+:root {
+    --color-bg-primary: #FDFBF7; /* Ivory */
+    --color-bg-secondary: #F4EFE6;
+    --color-text-main: #3E2F28; /* Deep Brown */
+    --color-gold-light: #D4AF37;
+    --color-gold-dark: #AA7E25;
+    --color-gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    
+    --font-script: 'Great Vibes', cursive;
+    --font-baroque: 'Cinzel', serif;
+    --font-body: 'Noto Serif KR', 'Playfair Display', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ECE6D9; /* A bit darker for the body to make mobile container stand out on desktop */
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile Container */
+.mobile-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: var(--color-bg-primary);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Typography Utilities */
+.script-font { font-family: var(--font-script); }
+.baroque-font { font-family: var(--font-baroque); }
+
+h1, h2, h3, h4 {
+    font-weight: normal;
+}
+
+/* Sections */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(170, 126, 37, 0.2);
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--color-gold-dark);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Hero Section */
+.hero {
+    padding: 0;
+    position: relative;
+    border-bottom: none;
+}
+
+.hero-image {
+    width: 100%;
+    height: 60vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, var(--color-bg-primary) 0%, transparent 100%);
+}
+
+.hero-text {
+    position: relative;
+    margin-top: -60px;
+    padding: 20px;
+    background: var(--color-bg-primary);
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid transparent;
+    border-image: var(--color-gold-gradient);
+    border-image-slice: 1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    z-index: 2;
+}
+
+.hero-text .subtitle {
+    font-size: 1.8rem;
+    color: var(--color-gold-dark);
+    margin-bottom: 10px;
+}
+
+.hero-text .title {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero-text .title span {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--color-gold-light);
+}
+
+.hero-text .date, .hero-text .location {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+/* Invitation Section */
+.invitation .greeting {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.invitation .message {
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+}
+
+.invitation .message p {
+    margin-bottom: 15px;
+}
+
+.parents-info {
+    font-size: 1.05rem;
+    line-height: 2;
+}
+
+.parents-info span {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0 5px;
+}
+
+.parents-info strong {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.gallery-item {
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 2px solid var(--color-gold-light);
+}
+
+.gallery-item.large {
+    grid-column: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Countdown Section */
+.countdown-section {
+    background-color: var(--color-bg-secondary);
+}
+
+.countdown-date {
+    font-family: var(--font-baroque);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+}
+
+.time-box .number {
+    font-family: var(--font-baroque);
+    font-size: 2rem;
+    color: var(--color-gold-dark);
+    line-height: 1;
+}
+
+.time-box .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    color: #777;
+}
+
+.separator {
+    font-size: 2rem;
+    color: var(--color-gold-light);
+    margin-top: -15px;
+}
+
+.countdown-message {
+    font-size: 1rem;
+}
+
+.countdown-message span {
+    color: var(--color-gold-dark);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Contact & Accounts */
+.contact-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.gold-btn {
+    background: var(--color-gold-gradient);
+    border: none;
+    padding: 15px 20px;
+    border-radius: 30px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(170, 126, 37, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.gold-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 5px rgba(170, 126, 37, 0.4);
+}
+
+.subsection-title {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--color-text-main);
+}
+
+.account-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-top: 3px solid var(--color-gold-light);
+    text-align: left;
+}
+
+.account-card .side {
+    font-size: 1.1rem;
+    color: var(--color-gold-dark);
+    margin-bottom: 10px;
+}
+
+.account-card .bank-details {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.account-card .account-holder {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.copy-btn {
+    background: none;
+    border: 1px solid var(--color-gold-light);
+    color: var(--color-gold-dark);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    background: var(--color-bg-secondary);
+}
+
+/* Footer */
+.footer {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: var(--color-text-main);
+    color: var(--color-gold-light);
+    font-size: 1.5rem;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
